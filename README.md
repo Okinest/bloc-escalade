@@ -2,8 +2,6 @@
 
 Site vitrine fictif d'une salle d'escalade de bloc : accueil, planning filtrable, réservation en 3 étapes, espace membre et contact/FAQ, en thème clair et sombre.
 
-Maquette de référence : https://claude.ai/artifact/P26eSG8pV1fXwoi1rmxVpq
-
 ## Stack
 
 - **Vite 8** : serveur de dev et build, en HTML multi-pages.
@@ -13,7 +11,7 @@ Maquette de référence : https://claude.ai/artifact/P26eSG8pV1fXwoi1rmxVpq
 
 ## Installation et lancement
 
-Il faut Node.js 20 ou plus.
+Il faut **Node.js 26** (la version utilisée par la CI et par Netlify).
 
 ```bash
 npm install
@@ -73,27 +71,30 @@ Si la même suite de classes Tailwind apparaît deux fois, on en fait un composa
 
 ## Répartition
 
-| Qui | Quoi | Fichiers |
+### Déjà fait (socle commun)
+
+- [x] Projet Vite 8 + Tailwind v4 + Alpine, pages rangées dans `pages/`
+- [x] Design system dans `src/style.css` : tokens, mode sombre, composants (voir le tableau plus haut)
+- [x] Page `pages/design-system.html` qui montre tous les composants
+- [x] Partials : `<head>`, header (menu burger, bouton de thème, lien actif), footer
+- [x] Thème clair/sombre mémorisé dans le navigateur, sans flash au chargement
+- [x] Planning : exemple de composant Alpine alimenté par le JSON, avec filtre par niveau
+- [x] CI GitHub Actions (`check:classes` + build) et déploiement Netlify (Node 26)
+
+### Reste à faire
+
+| Qui | À faire | Fichiers |
 | --- | --- | --- |
-| **Personne 1** — design system et vitrine | compléter les composants, header/burger, footer, bouton de thème, page Accueil (hero, circuits, tarifs, avis, CTA) | `src/style.css`, `partials/`, `index.html` |
-| **Personne 2** — planning et réservation | grille de la semaine filtrable, formulaire en 3 étapes avec validation | `pages/planning.html`, `pages/reservation.html`, `src/pages/planning.js`, `src/pages/reservation.js`, `src/data/` |
-| **Personne 3** — espace membre et contact | dashboard (sidebar, stats, graphique, historique), FAQ en accordéon et formulaire de contact, audit d'accessibilité, PDF | `pages/espace.html`, `pages/contact.html`, `src/pages/espace.js` |
-| **Tout le monde** | responsive et mode sombre de ses pages, relecture de la PR d'un autre | |
+| **Personne 1** — vitrine et design system | Accueil : seul le hero existe. Reste : les 6 circuits, les tarifs (`table-bloc`), les avis et le bandeau CTA. Ajouter dans `src/style.css` les composants dont les autres ont besoin. | `index.html`, `src/style.css`, `partials/` |
+| **Personne 2** — planning et réservation | Planning : passer de la liste d'exemple à une vraie grille de la semaine, ajouter le filtre par type de cours et compléter les données. Réservation : formulaire en 3 étapes (créneau, coordonnées, récapitulatif) avec validation. | `pages/planning.html`, `src/pages/planning.js`, `src/data/`, `pages/reservation.html`, `src/pages/reservation.js` (à créer) |
+| **Personne 3** — espace membre et contact | Espace membre : sidebar, statistiques, graphique de progression, historique (`table-bloc`). Contact : FAQ en accordéon, formulaire de contact, infos pratiques. Audit d'accessibilité et PDF de rendu. | `pages/espace.html`, `src/pages/espace.js` (à créer), `pages/contact.html` |
+| **Tout le monde** | Responsive et mode sombre de ses pages, relecture de la PR d'un autre. | |
+
+Un nouveau composant de page (`src/pages/xxx.js`) s'enregistre dans `src/main.js` avec `Alpine.data('xxx', xxx)`, comme `planning`.
 
 Un commentaire `<!-- PERSONNE X -->` en haut de chaque page rappelle ce qu'il reste à faire.
 
-## Git
-
-```bash
-git checkout -b prenom/planning   # une branche par personne ou par fonctionnalité
-git add . && git commit -m "Planning : filtre par niveau"
-git push -u origin prenom/planning
-```
-
-Puis ouvrir une pull request vers `master`. Un autre membre la relit avant le merge. Si deux personnes ont besoin d'un nouveau composant, la Personne 1 l'ajoute dans `src/style.css` pour éviter les conflits.
 
 ## Déploiement
 
-**Netlify** ou **Vercel** : importer le repo GitHub, la config est déjà là (`netlify.toml`, `vercel.json` : commande `npm run build`, dossier `dist`). Chaque push sur `master` est déployé, et chaque pull request reçoit un lien de prévisualisation.
-
-**GitHub Pages** : mettre `base: '/nom-du-repo/'` dans `vite.config.js` et utiliser des liens relatifs.
+Le site est déployé sur **Netlify** depuis le repo GitHub. La config est dans `netlify.toml` : commande `npm run build`, dossier `dist`, Node 26. Chaque push sur `master` est déployé, et chaque pull request reçoit un lien de prévisualisation.
