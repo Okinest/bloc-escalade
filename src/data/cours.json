@@ -1,0 +1,6 @@
+[
+  { "id": "initiation", "nom": "Initiation", "niveau": "vert", "duree": 90, "places": 8, "description": "Découvrir le bloc, les règles de sécurité et les premiers mouvements." },
+  { "id": "technique", "nom": "Technique", "niveau": "orange", "duree": 90, "places": 8, "description": "Placements de pieds, lecture de voie, dévers léger." },
+  { "id": "perf", "nom": "Perf", "niveau": "noir", "duree": 120, "places": 6, "description": "Projets durs, force et préparation physique." },
+  { "id": "kids", "nom": "Bloc enfants", "niveau": "jaune", "duree": 60, "places": 10, "description": "Pour les 6-12 ans, encadré par deux moniteurs." }
+]

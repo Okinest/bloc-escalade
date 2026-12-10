@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- include: head.html -->
+    <title>Bloc · Planning</title>
+  </head>
+  <body data-page="planning">
+    <!-- include: header.html -->
+    <main id="contenu">
+      <!-- PERSONNE 2 — Planning : grille de la semaine filtrable par niveau et par type de cours. Données : src/data/*.json, logique : src/pages/planning.js -->
+      <section class="page-section" aria-labelledby="planning-t" x-data="planning">
+        <div class="section-head">
+          <h1 id="planning-t">Planning</h1>
+          <label>
+            <span class="field-label">Niveau</span>
+            <select class="field" x-model="niveau">
+              <option value="tous">Tous les niveaux</option>
+              <option value="jaune">Jaune</option>
+              <option value="vert">Vert</option>
+              <option value="orange">Orange</option>
+              <option value="noir">Noir</option>
+            </select>
+          </label>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <template x-for="s in liste" :key="s.id">
+            <li class="card flex flex-col gap-2">
+              <span class="lvl" :class="`circuit-${s.cours.niveau}`" x-text="s.cours.nom"></span>
+              <p class="num text-3xl" x-text="`${s.jour} ${s.heure}`"></p>
+              <p class="text-muted" x-text="s.restantes ? `${s.restantes} places · ${s.moniteur}` : `Complet · ${s.moniteur}`"></p>
+            </li>
+          </template>
+        </ul>
+      </section>
+    </main>
+    <!-- include: footer.html -->
+  </body>
+</html>

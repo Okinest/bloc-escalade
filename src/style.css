@@ -1,0 +1,303 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap");
+@import "tailwindcss";
+
+/* dark: s'active quand <html> a la classe .dark (posée par src/main.js) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Archivo", system-ui, sans-serif;
+
+  --color-bg: #f3f3ef;
+  --color-surface: #ffffff;
+  --color-surface-2: #e8e8e1;
+  --color-ink: #15171a;
+  --color-muted: #53575d;
+  --color-line: #d4d4cb;
+  --color-accent: #c5f03c;
+  --color-primary: #0e5a5f;    
+  --color-on-primary: #ffffff;
+  --color-ok: #17703a;
+  --color-err: #b3261e;
+
+  /* Les 6 circuits = les niveaux */
+  --color-circuit-jaune: #f5c518;
+  --color-circuit-vert: #2e9e4f;
+  --color-circuit-bleu: #2f6fdb;
+  --color-circuit-orange: #f07a1a;
+  --color-circuit-rouge: #d7263d;
+  --color-circuit-noir: #15171a;
+
+  --radius-card: 20px;
+  --radius-field: 12px;
+}
+
+/* Thème sombre */
+@layer base {
+  .dark {
+    --color-bg: #101214;
+    --color-surface: #1a1d20;
+    --color-surface-2: #262a2e;
+    --color-ink: #f1f2ee;
+    --color-muted: #aab0b6;
+    --color-line: #363b40;
+    --color-primary: #62c9cf;
+    --color-on-primary: #0b1214;
+    --color-ok: #72d795;
+    --color-err: #ff8f85;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font: 16px/1.55 var(--font-sans);
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  h1, h2, h3 {
+    font-weight: 800;
+    font-stretch: 72%;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  h1 { font-size: clamp(3.5rem, 8vw, 7rem); }
+  h2 { font-size: clamp(2.25rem, 5vw, 3rem); }
+  h3 { font-size: 1.5rem; font-stretch: 85%; font-weight: 700; line-height: 1.15; }
+
+  a { color: var(--color-primary); }
+  a:hover { color: var(--color-ink); }
+
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+
+  [x-cloak] { display: none !important; }
+
+  /* La pastille noire reste visible sur fond sombre */
+  .dark .circuit-noir::before { box-shadow: 0 0 0 1.5px var(--color-muted); }
+}
+
+@utility page-wrap {       /* conteneur centré (header, footer) */
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@utility page-section {    /* une section de page = page-wrap + marge verticale */
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 3rem 1.5rem;
+}
+@utility section-head {    /* titre de section + texte à droite */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+@utility actions {         /* rangée de boutons qui passe à la ligne */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+@utility lead {            /* paragraphe d'intro, gris */
+  color: var(--color-muted);
+  max-width: 32rem;
+}
+@utility sr-only-focusable { /* lien « Aller au contenu » */
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 50;
+  &:focus { left: 1rem; }
+}
+
+/* Boutons : btn + une variante (btn-accent, btn-primary, btn-ghost) */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding-inline: 1.25rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s, border-color 0.15s, filter 0.15s;
+  &:active { transform: scale(0.96); }
+}
+@utility btn-accent {
+  background: var(--color-accent);
+  color: var(--color-circuit-noir);
+  &:hover { filter: brightness(0.92); color: var(--color-circuit-noir); }
+}
+@utility btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  &:hover { filter: brightness(1.12); color: var(--color-on-primary); }
+}
+@utility btn-ghost {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-line);
+  &:hover { border-color: var(--color-ink); background: var(--color-surface); color: var(--color-ink); }
+}
+@utility btn-icon {        /* bouton carré 44px (thème, burger) */
+  width: 44px;
+  padding: 0;
+}
+
+/* Cartes */
+@utility card {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+}
+@utility card-link {       /* carte cliquable (a ou button) */
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  &:hover { border-color: var(--color-ink); color: inherit; }
+}
+
+/* Badges */
+@utility badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+@utility badge-accent {
+  background: var(--color-accent);
+  color: var(--color-circuit-noir);
+}
+
+/* Niveau = pastille en forme de prise. Usage : class="lvl circuit-vert" */
+@utility lvl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  &::before {
+    content: "";
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%;
+    background: var(--circuit);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18);
+  }
+}
+@utility circuit-* {       /* circuit-jaune, circuit-vert… : fixe la couleur de .lvl */
+  --circuit: --value(--color-circuit-*);
+}
+
+/* Chiffres condensés (prix, stats) */
+@utility num {
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 1;
+}
+
+/* Lien de navigation (le lien de la page en cours a aria-current="page") */
+@utility navl {
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s;
+  &:hover { background: var(--color-surface-2); color: var(--color-ink); }
+  &[aria-current="page"] { background: var(--color-ink); color: var(--color-bg); }
+}
+
+/* Formulaires : label + field + field-error */
+@utility field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+@utility field {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--radius-field);
+  border: 1.5px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 15px;
+  transition: border-color 0.15s;
+  &:hover { border-color: var(--color-muted); }
+  &:focus-visible { outline-offset: 1px; border-color: var(--color-primary); }
+  &[aria-invalid="true"] { border-color: var(--color-err); }
+}
+@utility field-error {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-err);
+}
+
+/* Tableau (tarifs, historique). Mettre dans un div overflow-x-auto. */
+@utility table-bloc {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  & th, & td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-line); text-align: left; }
+  & tbody tr:last-child > * { border-bottom: 0; }
+  & thead th { font-size: 13px; font-weight: 600; color: var(--color-muted); background: var(--color-surface-2); }
+}
+
+/* Header : liens en ligne sur desktop, menu déroulant (burger) sous 768px */
+@utility nav-menu {
+  display: flex;
+  gap: 2px;
+  @media (width < 48rem) {
+    display: none;
+    &.is-open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      z-index: 20;
+      padding: 0.75rem 1rem 1.25rem;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-line);
+    }
+  }
+}
+
+/* Logo « Bloc » (header et footer) */
+@utility logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-ink);
+  text-decoration: none;
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  &:hover { color: var(--color-ink); }
+}

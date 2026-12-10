@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- include: head.html -->
+    <title>Bloc · Design system</title>
+  </head>
+  <body data-page="design-system">
+    <!-- include: header.html -->
+    <!-- Page de référence (non liée dans le menu) : tous les composants de src/style.css. -->
+    <main id="contenu">
+      <section class="page-section" aria-labelledby="ds-t">
+        <div class="section-head">
+          <h1 id="ds-t">Design system</h1>
+          <p class="lead">Tous les composants définis dans src/style.css. Testez le mode sombre avec le bouton lune.</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <article class="card">
+            <h2 class="mb-4">Boutons</h2>
+            <div class="actions">
+              <a class="btn btn-accent" href="#">btn btn-accent</a>
+              <a class="btn btn-primary" href="#">btn btn-primary</a>
+              <a class="btn btn-ghost" href="#">btn btn-ghost</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2 class="mb-4">Badges et niveaux</h2>
+            <p class="mb-3"><span class="badge">badge</span> <span class="badge badge-accent">badge badge-accent</span></p>
+            <ul class="grid grid-cols-3 gap-3">
+              <li class="lvl circuit-jaune">Jaune</li>
+              <li class="lvl circuit-vert">Vert</li>
+              <li class="lvl circuit-bleu">Bleu</li>
+              <li class="lvl circuit-orange">Orange</li>
+              <li class="lvl circuit-rouge">Rouge</li>
+              <li class="lvl circuit-noir">Noir</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2 class="mb-4">Champ de formulaire</h2>
+            <label for="ds-mail" class="field-label">E-mail</label>
+            <input id="ds-mail" type="email" class="field" aria-invalid="true" aria-describedby="ds-mail-err" value="camille@" />
+            <p id="ds-mail-err" class="field-error">Adresse e-mail incomplète.</p>
+          </article>
+
+          <a class="card card-link" href="#">
+            <h3>card card-link</h3>
+            <p class="text-muted">Carte cliquable : la bordure fonce au survol.</p>
+            <p class="num text-5xl">49 €</p>
+          </a>
+        </div>
+
+        <div class="mt-6 overflow-x-auto">
+          <table class="table-bloc min-w-lg">
+            <thead><tr><th scope="col">Formule</th><th scope="col">Plein tarif</th><th scope="col">Moins de 26 ans</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Entrée unique</th><td class="num">14 €</td><td class="num">11 €</td></tr>
+              <tr><th scope="row">Abonnement mensuel <span class="badge badge-accent">Le plus choisi</span></th><td class="num">49 €</td><td class="num">39 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <!-- include: footer.html -->
+  </body>
+</html>
