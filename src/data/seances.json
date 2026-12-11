@@ -5,5 +5,12 @@
   { "id": 4, "cours": "perf", "jour": "mercredi", "heure": "19:30", "moniteur": "Hugo", "restantes": 2 },
   { "id": 5, "cours": "initiation", "jour": "jeudi", "heure": "19:00", "moniteur": "Malik", "restantes": 5 },
   { "id": 6, "cours": "technique", "jour": "samedi", "heure": "10:00", "moniteur": "Hugo", "restantes": 4 },
-  { "id": 7, "cours": "kids", "jour": "samedi", "heure": "14:00", "moniteur": "Léa", "restantes": 1 }
+  { "id": 7, "cours": "kids", "jour": "samedi", "heure": "14:00", "moniteur": "Léa", "restantes": 1 },
+  { "id": 8, "cours": "perf", "jour": "mardi", "heure": "19:00", "moniteur": "Hugo", "restantes": 4 },
+  { "id": 9, "cours": "initiation", "jour": "mardi", "heure": "12:30", "moniteur": "Léa", "restantes": 8 },
+  { "id": 10, "cours": "technique", "jour": "jeudi", "heure": "20:30", "moniteur": "Malik", "restantes": 2 },
+  { "id": 11, "cours": "initiation", "jour": "vendredi", "heure": "18:30", "moniteur": "Léa", "restantes": 0 },
+  { "id": 12, "cours": "perf", "jour": "vendredi", "heure": "20:00", "moniteur": "Hugo", "restantes": 5 },
+  { "id": 13, "cours": "kids", "jour": "dimanche", "heure": "10:00", "moniteur": "Malik", "restantes": 7 },
+  { "id": 14, "cours": "technique", "jour": "dimanche", "heure": "11:30", "moniteur": "Hugo", "restantes": 3 }
 ]
