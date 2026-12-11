@@ -7,30 +7,53 @@
   <body data-page="planning">
     <!-- include: header.html -->
     <main id="contenu">
-      <!-- PERSONNE 2 — Planning : grille de la semaine filtrable par niveau et par type de cours. Données : src/data/*.json, logique : src/pages/planning.js -->
       <section class="page-section" aria-labelledby="planning-t" x-data="planning">
         <div class="section-head">
           <h1 id="planning-t">Planning</h1>
-          <label>
-            <span class="field-label">Niveau</span>
-            <select class="field" x-model="niveau">
-              <option value="tous">Tous les niveaux</option>
-              <option value="jaune">Jaune</option>
-              <option value="vert">Vert</option>
-              <option value="orange">Orange</option>
-              <option value="noir">Noir</option>
-            </select>
-          </label>
+          <div class="flex flex-wrap items-end gap-4">
+            <label>
+              <span class="field-label">Niveau</span>
+              <select class="field" x-model="niveau">
+                <option value="tous">Tous les niveaux</option>
+                <option value="jaune">Jaune · enfants</option>
+                <option value="vert">Vert · débutant</option>
+                <option value="orange">Orange · intermédiaire</option>
+                <option value="noir">Noir · confirmé</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">Type de cours</span>
+              <select class="field" x-model="type">
+                <option value="tous">Tous les cours</option>
+                <template x-for="c in cours" :key="c.id">
+                  <option :value="c.id" x-text="c.nom"></option>
+                </template>
+              </select>
+            </label>
+            <button type="button" class="btn btn-ghost" @click="reset()">Réinitialiser</button>
+          </div>
         </div>
-        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <template x-for="s in liste" :key="s.id">
-            <li class="card flex flex-col gap-2">
-              <span class="lvl" :class="`circuit-${s.cours.niveau}`" x-text="s.cours.nom"></span>
-              <p class="num text-3xl" x-text="`${s.jour} ${s.heure}`"></p>
-              <p class="text-muted" x-text="s.restantes ? `${s.restantes} places · ${s.moniteur}` : `Complet · ${s.moniteur}`"></p>
-            </li>
+
+        <p class="lead mb-6" aria-live="polite" x-text="liste.length + ' cours cette semaine'"></p>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+          <template x-for="jour in jours" :key="jour">
+            <section class="flex flex-col gap-3" :aria-label="jour">
+              <h2 class="text-2xl capitalize" x-text="jour"></h2>
+              <template x-for="s in duJour(jour)" :key="s.id">
+                <article class="card flex flex-col gap-2">
+                  <span class="lvl" :class="`circuit-${s.cours.niveau}`" x-text="s.cours.nom"></span>
+                  <p class="num text-2xl" x-text="s.heure"></p>
+                  <p class="text-muted" x-text="s.moniteur"></p>
+                  <span class="badge" x-show="s.restantes === 0">Complet</span>
+                  <p class="text-sm" x-show="s.restantes > 0" x-text="s.restantes + ' places'"></p>
+                  <a class="btn btn-primary" x-show="s.restantes > 0" :href="'/pages/reservation.html?seance=' + s.id">Réserver</a>
+                </article>
+              </template>
+              <p class="text-muted" x-show="duJour(jour).length === 0">Pas de cours</p>
+            </section>
           </template>
-        </ul>
+        </div>
       </section>
     </main>
     <!-- include: footer.html -->
