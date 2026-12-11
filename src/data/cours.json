@@ -1,6 +1,12 @@
 [
-  { "id": "initiation", "nom": "Initiation", "niveau": "vert", "duree": 90, "places": 8, "description": "Découvrir le bloc, les règles de sécurité et les premiers mouvements." },
-  { "id": "technique", "nom": "Technique", "niveau": "orange", "duree": 90, "places": 8, "description": "Placements de pieds, lecture de voie, dévers léger." },
-  { "id": "perf", "nom": "Perf", "niveau": "noir", "duree": 120, "places": 6, "description": "Projets durs, force et préparation physique." },
-  { "id": "kids", "nom": "Bloc enfants", "niveau": "jaune", "duree": 60, "places": 10, "description": "Pour les 6-12 ans, encadré par deux moniteurs." }
+  { "id": "initiation", "nom": "Initiation bloc", "niveau": "vert", "duree": "1 h 30", "description": "Les bases : placement des pieds, chute contrôlée et lecture d'un bloc." },
+  { "id": "midi", "nom": "Pause midi grimpe", "niveau": "vert", "duree": "1 h", "description": "Une séance courte et encadrée pour grimper pendant la pause déjeuner." },
+  { "id": "kids", "nom": "Kids bloc (8–12 ans)", "niveau": "vert", "duree": "1 h", "description": "Jeux d'escalade et premiers circuits pour les enfants." },
+  { "id": "famille", "nom": "Bloc en famille", "niveau": "vert", "duree": "1 h 30", "description": "Parents et enfants grimpent ensemble, encadrés par un moniteur." },
+  { "id": "technique", "nom": "Technique de pieds", "niveau": "orange", "duree": "1 h 30", "description": "Précision, crochetages et talons sur les blocs verts et bleus." },
+  { "id": "prepa", "nom": "Préparation physique", "niveau": "orange", "duree": "1 h", "description": "Renforcement des doigts et du dos, adapté à chaque niveau." },
+  { "id": "etirements", "nom": "Grimpe et étirements", "niveau": "orange", "duree": "1 h 30", "description": "Une heure de grimpe suivie de 30 minutes de mobilité." },
+  { "id": "devers", "nom": "Dévers et compression", "niveau": "noir", "duree": "1 h 30", "description": "Travail en dévers, gainage et mouvements dynamiques sur les blocs noirs." },
+  { "id": "projet", "nom": "Projet du mois", "niveau": "noir", "duree": "1 h 30", "description": "On décortique ensemble le bloc vedette du mois, mouvement par mouvement." },
+  { "id": "dynos", "nom": "Dynos et coordination", "niveau": "noir", "duree": "1 h 30", "description": "Sauts, jetés et coordination sur des blocs ouverts pour l'occasion." }
 ]

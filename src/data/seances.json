@@ -1,16 +1,14 @@
 [
-  { "id": 1, "cours": "initiation", "jour": "lundi", "heure": "18:30", "moniteur": "Léa", "restantes": 3 },
-  { "id": 2, "cours": "technique", "jour": "lundi", "heure": "20:00", "moniteur": "Malik", "restantes": 0 },
-  { "id": 3, "cours": "kids", "jour": "mercredi", "heure": "14:00", "moniteur": "Léa", "restantes": 6 },
-  { "id": 4, "cours": "perf", "jour": "mercredi", "heure": "19:30", "moniteur": "Hugo", "restantes": 2 },
-  { "id": 5, "cours": "initiation", "jour": "jeudi", "heure": "19:00", "moniteur": "Malik", "restantes": 5 },
-  { "id": 6, "cours": "technique", "jour": "samedi", "heure": "10:00", "moniteur": "Hugo", "restantes": 4 },
-  { "id": 7, "cours": "kids", "jour": "samedi", "heure": "14:00", "moniteur": "Léa", "restantes": 1 },
-  { "id": 8, "cours": "perf", "jour": "mardi", "heure": "19:00", "moniteur": "Hugo", "restantes": 4 },
-  { "id": 9, "cours": "initiation", "jour": "mardi", "heure": "12:30", "moniteur": "Léa", "restantes": 8 },
-  { "id": 10, "cours": "technique", "jour": "jeudi", "heure": "20:30", "moniteur": "Malik", "restantes": 2 },
-  { "id": 11, "cours": "initiation", "jour": "vendredi", "heure": "18:30", "moniteur": "Léa", "restantes": 0 },
-  { "id": 12, "cours": "perf", "jour": "vendredi", "heure": "20:00", "moniteur": "Hugo", "restantes": 5 },
-  { "id": 13, "cours": "kids", "jour": "dimanche", "heure": "10:00", "moniteur": "Malik", "restantes": 7 },
-  { "id": 14, "cours": "technique", "jour": "dimanche", "heure": "11:30", "moniteur": "Hugo", "restantes": 3 }
+  { "id": 1, "cours": "initiation", "jour": "lundi", "heure": "18h30", "moniteur": "Léa", "restantes": 5 },
+  { "id": 2, "cours": "technique", "jour": "lundi", "heure": "20h00", "moniteur": "Hugo", "restantes": 2 },
+  { "id": 3, "cours": "midi", "jour": "mardi", "heure": "12h15", "moniteur": "Léa", "restantes": 6 },
+  { "id": 4, "cours": "devers", "jour": "mardi", "heure": "19h00", "moniteur": "Sami", "restantes": 0 },
+  { "id": 5, "cours": "kids", "jour": "mercredi", "heure": "14h00", "moniteur": "Nora", "restantes": 4 },
+  { "id": 6, "cours": "prepa", "jour": "mercredi", "heure": "19h30", "moniteur": "Hugo", "restantes": 3 },
+  { "id": 7, "cours": "initiation", "jour": "jeudi", "heure": "18h30", "moniteur": "Nora", "restantes": 7 },
+  { "id": 8, "cours": "projet", "jour": "jeudi", "heure": "20h00", "moniteur": "Sami", "restantes": 1 },
+  { "id": 9, "cours": "etirements", "jour": "vendredi", "heure": "19h00", "moniteur": "Léa", "restantes": 5 },
+  { "id": 10, "cours": "initiation", "jour": "samedi", "heure": "10h00", "moniteur": "Nora", "restantes": 3 },
+  { "id": 11, "cours": "dynos", "jour": "samedi", "heure": "15h00", "moniteur": "Sami", "restantes": 4 },
+  { "id": 12, "cours": "famille", "jour": "dimanche", "heure": "10h30", "moniteur": "Léa", "restantes": 6 }
 ]

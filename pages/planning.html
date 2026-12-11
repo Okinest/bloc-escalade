@@ -9,18 +9,27 @@
     <main id="contenu">
       <section class="page-section" aria-labelledby="planning-t" x-data="planning">
         <div class="section-head">
-          <h1 id="planning-t">Planning</h1>
-          <div class="flex flex-wrap items-end gap-4">
-            <label>
-              <span class="field-label">Niveau</span>
-              <select class="field" x-model="niveau">
-                <option value="tous">Tous les niveaux</option>
-                <option value="jaune">Jaune · enfants</option>
-                <option value="vert">Vert · débutant</option>
-                <option value="orange">Orange · intermédiaire</option>
-                <option value="noir">Noir · confirmé</option>
-              </select>
-            </label>
+          <div>
+            <h1 id="planning-t">Planning des cours</h1>
+            <p class="lead mt-2">Semaine du 14 au 20 décembre. Huit personnes maximum par cours.</p>
+          </div>
+          <div class="actions" role="group" aria-label="Filtrer par niveau">
+            <template x-for="n in niveaux" :key="n.id">
+              <button
+                type="button"
+                class="btn"
+                :class="niveau === n.id ? 'btn-primary' : 'btn-ghost'"
+                :aria-pressed="niveau === n.id"
+                @click="niveau = n.id"
+                x-text="n.nom"
+              ></button>
+            </template>
+          </div>
+        </div>
+
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <p class="text-sm text-muted" aria-live="polite" x-text="liste.length + ' cours affichés cette semaine'"></p>
+          <div class="flex items-end gap-3">
             <label>
               <span class="field-label">Type de cours</span>
               <select class="field" x-model="type">
@@ -34,25 +43,41 @@
           </div>
         </div>
 
-        <p class="lead mb-6" aria-live="polite" x-text="liste.length + ' cours cette semaine'"></p>
+        <div class="flex flex-wrap items-start gap-6">
+          <div class="grid min-w-0 grow-999 basis-160 grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
+            <template x-for="jour in jours" :key="jour.id">
+              <section class="flex flex-col gap-2.5" :aria-label="jour.id">
+                <h2 class="plan-day" x-text="jour.court"></h2>
+                <template x-for="s in duJour(jour.id)" :key="s.id">
+                  <button type="button" class="card-link plan-slot" :aria-pressed="selection === s.id" @click="selection = s.id">
+                    <span class="text-[13px] font-semibold text-muted" x-text="s.heure"></span>
+                    <span class="num text-lg" x-text="s.cours.nom"></span>
+                    <span class="lvl" :class="'circuit-' + s.cours.niveau" x-text="nomNiveau(s.cours.niveau)"></span>
+                    <span class="text-xs text-muted" x-text="places(s)"></span>
+                  </button>
+                </template>
+                <p class="px-1 py-2 text-[13px] text-muted" x-show="duJour(jour.id).length === 0">Aucun cours à ce niveau.</p>
+              </section>
+            </template>
+          </div>
 
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
-          <template x-for="jour in jours" :key="jour">
-            <section class="flex flex-col gap-3" :aria-label="jour">
-              <h2 class="text-2xl capitalize" x-text="jour"></h2>
-              <template x-for="s in duJour(jour)" :key="s.id">
-                <article class="card flex flex-col gap-2">
-                  <span class="lvl" :class="`circuit-${s.cours.niveau}`" x-text="s.cours.nom"></span>
-                  <p class="num text-2xl" x-text="s.heure"></p>
-                  <p class="text-muted" x-text="s.moniteur"></p>
-                  <span class="badge" x-show="s.restantes === 0">Complet</span>
-                  <p class="text-sm" x-show="s.restantes > 0" x-text="s.restantes + ' places'"></p>
-                  <a class="btn btn-primary" x-show="s.restantes > 0" :href="'/pages/reservation.html?seance=' + s.id">Réserver</a>
-                </article>
-              </template>
-              <p class="text-muted" x-show="duJour(jour).length === 0">Pas de cours</p>
-            </section>
-          </template>
+          <aside class="card flex grow basis-70 flex-col gap-3.5" aria-labelledby="detail-t">
+            <h2 id="detail-t" class="text-4xl" x-text="courant.cours.nom"></h2>
+            <span class="lvl self-start" :class="'circuit-' + courant.cours.niveau" x-text="nomNiveau(courant.cours.niveau)"></span>
+            <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+              <dt class="text-muted">Quand</dt>
+              <dd class="font-semibold first-letter:uppercase" x-text="courant.jour + ', ' + courant.heure"></dd>
+              <dt class="text-muted">Durée</dt>
+              <dd class="font-semibold" x-text="courant.cours.duree"></dd>
+              <dt class="text-muted">Moniteur</dt>
+              <dd class="font-semibold" x-text="courant.moniteur"></dd>
+              <dt class="text-muted">Places</dt>
+              <dd class="font-semibold" x-text="places(courant)"></dd>
+            </dl>
+            <p class="text-muted" x-text="courant.cours.description"></p>
+            <a class="btn btn-accent" x-show="courant.restantes > 0" :href="'/pages/reservation.html?seance=' + courant.id">Réserver ce cours</a>
+            <span class="badge self-start" x-show="courant.restantes === 0">Complet</span>
+          </aside>
         </div>
       </section>
     </main>
