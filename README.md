@@ -62,6 +62,12 @@ Le mode sombre redéfinit seulement ces tokens sur `.dark` : **pas besoin d'écr
 | `navl` | lien de menu (`aria-current="page"` = actif) |
 | `field-label`, `field`, `field-error` | formulaires (`aria-invalid="true"` = bordure rouge) |
 | `table-bloc` | tableau (dans un `div.overflow-x-auto`) |
+| `with-aside` | contenu principal + panneau latéral (passe dessous sur mobile) |
+| `plan-day`, `plan-slot` | planning : titre d'un jour, cours cliquable (`aria-pressed="true"` = sélectionné) |
+| `resa-steps` | indicateur d'étapes (`aria-current="step"` = en cours, `is-done` = passée) |
+| `resa-step`, `resa-fields` | étape du formulaire (`fieldset` + `legend`), champs côte à côte |
+| `resa-slot`, `resa-check` | bouton radio en pilule, case à cocher + texte |
+| `resa-alert`, `resa-done`, `resa-nav`, `resa-recap` | bandeau d'erreur, carte de succès, boutons Retour/Continuer, récapitulatif |
 
 Niveaux : Débutant = vert, Intermédiaire = orange, Confirmé = noir.
 
@@ -78,7 +84,8 @@ Si la même suite de classes Tailwind apparaît deux fois, on en fait un composa
 - [x] Page `pages/design-system.html` qui montre tous les composants
 - [x] Partials : `<head>`, header (menu burger, bouton de thème, lien actif), footer
 - [x] Thème clair/sombre mémorisé dans le navigateur, sans flash au chargement
-- [x] Planning : exemple de composant Alpine alimenté par le JSON, avec filtre par niveau
+- [x] Planning : grille de la semaine, filtres niveau et type, panneau de détail (Personne 2)
+- [x] Réservation : formulaire en 3 étapes avec validation, récapitulatif et total (Personne 2)
 - [x] CI GitHub Actions (`check:classes` + build) et déploiement Netlify (Node 26)
 
 ### Reste à faire
