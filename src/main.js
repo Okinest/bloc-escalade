@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs'
 import planning from './pages/planning.js'
+import reservation from './pages/reservation.js'
 
 // Thème clair/sombre partagé par toutes les pages.
 // La classe .dark est déjà posée avant l'affichage par le script de partials/head.html.
@@ -20,8 +21,8 @@ Alpine.store('nav', {
   },
 })
 
-// Composants de page : un fichier par page dans src/pages/ (moins de conflits Git).
 Alpine.data('planning', planning)
+Alpine.data('reservation', reservation)
 
 window.Alpine = Alpine
 Alpine.start()

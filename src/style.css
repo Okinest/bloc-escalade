@@ -302,6 +302,14 @@
   &:hover { color: var(--color-ink); }
 }
 
+/* Contenu principal + panneau latéral (planning, réservation) : le panneau passe dessous sur mobile */
+@utility with-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
 /* Titre d'un jour dans la grille du planning */
 @utility plan-day {
   padding: 8px 4px;
@@ -322,4 +330,118 @@
     border-color: var(--color-primary);
     box-shadow: inset 0 0 0 1px var(--color-primary);
   }
+}
+
+/* Indicateur d'étapes de la réservation : une barre par étape.
+   L'étape en cours a aria-current="step", les étapes passées la classe is-done. */
+@utility resa-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 1.75rem;
+  & li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  & li::before {
+    content: "";
+    height: 6px;
+    border-radius: 99px;
+    background: var(--color-line);
+  }
+  & li[aria-current="step"], & li.is-done { color: var(--color-ink); }
+  & li[aria-current="step"]::before, & li.is-done::before { background: var(--color-primary); }
+}
+
+/* Une étape du formulaire (fieldset) avec son grand titre (legend) */
+@utility resa-step {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  & > legend {
+    margin-bottom: 18px;
+    font-size: 30px;
+    font-weight: 800;
+    font-stretch: 72%;
+    line-height: 1;
+  }
+}
+
+/* Champs côte à côte qui passent à la ligne sur mobile */
+@utility resa-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Bouton radio en forme de pilule (créneaux) */
+@utility resa-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-field);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  & input { width: 18px; height: 18px; accent-color: var(--color-primary); }
+  &:has(:checked) { border-color: var(--color-primary); background: var(--color-surface-2); }
+}
+
+/* Case à cocher + texte (matériel, règlement) */
+@utility resa-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  & input { flex: none; width: 20px; height: 20px; accent-color: var(--color-primary); }
+}
+
+/* Bandeau d'erreur en haut du formulaire */
+@utility resa-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-err);
+  border-radius: var(--radius-field);
+  color: var(--color-err);
+  font-weight: 600;
+  & svg { flex: none; margin-top: 2px; }
+}
+
+/* Boutons Retour / Continuer en bas du formulaire */
+@utility resa-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line);
+}
+
+/* Carte de succès après la confirmation */
+@utility resa-done {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 2.5rem;
+  border: 2px solid var(--color-ok);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  & > svg { color: var(--color-ok); }
+}
+
+/* Récapitulatif : libellé gris à gauche, valeur en gras à droite */
+@utility resa-recap {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 16px;
+  & dt { color: var(--color-muted); }
+  & dd { font-weight: 600; text-align: right; }
 }

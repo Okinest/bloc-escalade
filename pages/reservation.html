@@ -7,10 +7,164 @@
   <body data-page="reservation">
     <!-- include: header.html -->
     <main id="contenu">
-      <!-- PERSONNE 2 — Réservation en 3 étapes (créneau → coordonnées → récapitulatif) avec validation : x-data dans src/pages/reservation.js -->
-      <section class="page-section" aria-labelledby="resa-t">
-        <h1 id="resa-t">Réserver</h1>
-        <p class="lead">Formulaire en 3 étapes : choix du créneau, coordonnées, confirmation.</p>
+      <section class="page-section" aria-labelledby="resa-t" x-data="reservation">
+        <h1 id="resa-t">Réserver une séance</h1>
+        <p class="lead mt-2 mb-7">Trois étapes, moins de deux minutes. Les champs marqués * sont obligatoires.</p>
+
+        <!-- Indicateur d'étapes -->
+        <ol class="resa-steps" aria-label="Étapes de la réservation">
+          <template x-for="(nom, i) in etapes" :key="i">
+            <li
+              :class="etape > i + 1 && 'is-done'"
+              :aria-current="etape === i + 1 && !envoye ? 'step' : null"
+              x-text="i + 1 + '. ' + nom"
+            ></li>
+          </template>
+        </ol>
+
+        <div class="with-aside">
+          <div class="min-w-0 grow-999 basis-140">
+            <!-- Succès -->
+            <div class="resa-done" role="status" x-show="envoye" x-cloak>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7 12.5l3 3 7-7"></path></svg>
+              <h2>Réservation confirmée</h2>
+              <p class="text-muted">
+                C'est noté, <strong class="text-ink" x-text="form.nom"></strong> : rendez-vous le
+                <span x-text="dateTexte"></span> à <span x-text="form.creneau"></span>. Présente-toi à l'accueil
+                10 minutes avant, le paiement se fait sur place.
+              </p>
+              <div class="actions">
+                <a class="btn btn-accent" href="/pages/espace.html">Voir dans mon espace</a>
+                <button type="button" class="btn btn-ghost" @click="recommencer()">Nouvelle réservation</button>
+              </div>
+            </div>
+
+            <!-- Formulaire -->
+            <form class="card" novalidate x-show="!envoye" @submit.prevent="continuer()">
+              <div class="flex flex-col gap-6">
+                <div class="resa-alert" role="alert" x-show="alerte" x-cloak>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 17h.01"></path></svg>
+                  <span x-text="alerte"></span>
+                </div>
+
+                <!-- Étape 1 : la séance -->
+                <fieldset class="resa-step" x-show="etape === 1">
+                  <legend>1. Ta séance</legend>
+                  <div class="resa-fields">
+                    <div>
+                      <label class="field-label" for="date">Date *</label>
+                      <input class="field" id="date" type="date" :min="aujourdhui" x-model="form.date" :aria-invalid="erreurs.date ? 'true' : null" aria-describedby="date-err" />
+                      <p class="field-error" id="date-err" x-show="erreurs.date" x-text="erreurs.date"></p>
+                    </div>
+                    <div>
+                      <label class="field-label" for="personnes">Nombre de personnes *</label>
+                      <input class="field" id="personnes" type="number" min="1" max="8" x-model.number="form.personnes" :aria-invalid="erreurs.personnes ? 'true' : null" aria-describedby="personnes-err" />
+                      <p class="field-error" id="personnes-err" x-show="erreurs.personnes" x-text="erreurs.personnes"></p>
+                    </div>
+                  </div>
+                  <fieldset aria-describedby="creneau-err">
+                    <legend class="field-label">Créneau *</legend>
+                    <div class="flex flex-wrap gap-2.5">
+                      <template x-for="c in creneaux" :key="c">
+                        <label class="resa-slot">
+                          <input type="radio" name="creneau" :value="c" x-model="form.creneau" />
+                          <span x-text="c"></span>
+                        </label>
+                      </template>
+                    </div>
+                    <p class="field-error" id="creneau-err" x-show="erreurs.creneau" x-text="erreurs.creneau"></p>
+                  </fieldset>
+                </fieldset>
+
+                <!-- Étape 2 : niveau et matériel -->
+                <fieldset class="resa-step" x-show="etape === 2" x-cloak>
+                  <legend>2. Niveau et matériel</legend>
+                  <div>
+                    <label class="field-label" for="niveau">Ton niveau *</label>
+                    <select class="field" id="niveau" x-model="form.niveau" :aria-invalid="erreurs.niveau ? 'true' : null" aria-describedby="niveau-err">
+                      <option value="">Choisir un niveau</option>
+                      <option value="debutant">Débutant : circuits jaune et vert</option>
+                      <option value="intermediaire">Intermédiaire : circuits bleu et orange</option>
+                      <option value="confirme">Confirmé : circuits rouge et noir</option>
+                    </select>
+                    <p class="field-error" id="niveau-err" x-show="erreurs.niveau" x-text="erreurs.niveau"></p>
+                  </div>
+                  <fieldset>
+                    <legend class="field-label">Location de matériel</legend>
+                    <div class="grid gap-2.5">
+                      <label class="resa-check">
+                        <input type="checkbox" x-model="form.chaussons" />
+                        <span>Chaussons <span class="text-muted">(4 € par personne)</span></span>
+                      </label>
+                      <label class="resa-check">
+                        <input type="checkbox" x-model="form.magnesie" />
+                        <span>Sac à magnésie <span class="text-muted">(2 € par personne)</span></span>
+                      </label>
+                      <label class="resa-check">
+                        <input type="checkbox" x-model="form.moniteur" />
+                        <span>Accompagnement d'un moniteur <span class="text-muted">(10 € par groupe)</span></span>
+                      </label>
+                    </div>
+                  </fieldset>
+                </fieldset>
+
+                <!-- Étape 3 : coordonnées -->
+                <fieldset class="resa-step" x-show="etape === 3" x-cloak>
+                  <legend>3. Tes coordonnées</legend>
+                  <div class="resa-fields">
+                    <div>
+                      <label class="field-label" for="nom">Nom complet *</label>
+                      <input class="field" id="nom" type="text" autocomplete="name" x-model="form.nom" :aria-invalid="erreurs.nom ? 'true' : null" aria-describedby="nom-err" />
+                      <p class="field-error" id="nom-err" x-show="erreurs.nom" x-text="erreurs.nom"></p>
+                    </div>
+                    <div>
+                      <label class="field-label" for="email">E-mail *</label>
+                      <input class="field" id="email" type="email" autocomplete="email" x-model="form.email" :aria-invalid="erreurs.email ? 'true' : null" aria-describedby="email-err" />
+                      <p class="field-error" id="email-err" x-show="erreurs.email" x-text="erreurs.email"></p>
+                    </div>
+                    <div>
+                      <label class="field-label" for="tel">Téléphone</label>
+                      <input class="field" id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" x-model="form.tel" :aria-invalid="erreurs.tel ? 'true' : null" aria-describedby="tel-err" />
+                      <p class="field-error" id="tel-err" x-show="erreurs.tel" x-text="erreurs.tel"></p>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="resa-check">
+                      <input type="checkbox" x-model="form.reglement" :aria-invalid="erreurs.reglement ? 'true' : null" aria-describedby="reglement-err" />
+                      <span>J'accepte le règlement intérieur de la salle *</span>
+                    </label>
+                    <p class="field-error" id="reglement-err" x-show="erreurs.reglement" x-text="erreurs.reglement"></p>
+                  </div>
+                </fieldset>
+
+                <div class="resa-nav">
+                  <button type="button" class="btn btn-ghost" x-show="etape > 1" @click="retour()">Retour</button>
+                  <button type="submit" class="btn btn-primary ml-auto" x-text="etape < 3 ? 'Continuer' : 'Confirmer la réservation'"></button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Récapitulatif -->
+          <aside class="card grow basis-70" aria-labelledby="recap-t">
+            <h2 id="recap-t" class="mb-4 text-[28px]">Récapitulatif</h2>
+            <dl class="resa-recap">
+              <dt>Date</dt>
+              <dd class="first-letter:uppercase" x-text="dateTexte"></dd>
+              <dt>Créneau</dt>
+              <dd x-text="form.creneau || 'À choisir'"></dd>
+              <dt>Personnes</dt>
+              <dd x-text="form.personnes"></dd>
+              <dt>Matériel</dt>
+              <dd x-text="materiel"></dd>
+            </dl>
+            <div class="my-3.5 flex items-baseline justify-between border-t border-line pt-3.5">
+              <span class="font-semibold">Total</span>
+              <span class="num text-[40px]" x-text="total + ' €'"></span>
+            </div>
+            <p class="text-[13px] text-muted">Paiement sur place. Annulation gratuite jusqu'à 24 h avant.</p>
+          </aside>
+        </div>
       </section>
     </main>
     <!-- include: footer.html -->
