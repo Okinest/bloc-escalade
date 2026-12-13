@@ -1,6 +1,11 @@
 import Alpine from 'alpinejs'
 import planning from './pages/planning.js'
 import reservation from './pages/reservation.js'
+import espace from './pages/espace.js'
+import contact from './pages/contact.js'
+
+Alpine.data('espace', espace)
+Alpine.data('contact', contact)
 
 // Thème clair/sombre partagé par toutes les pages.
 // La classe .dark est déjà posée avant l'affichage par le script de partials/head.html.

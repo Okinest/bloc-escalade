@@ -1,0 +1,30 @@
+{
+  "membre": { "nom": "Camille Martin", "prenom": "Camille", "initiales": "CM", "formule": "Abonnement mensuel" },
+  "stats": [
+    { "label": "Séances ce mois", "valeur": "8", "note": "2 de plus qu'en novembre" },
+    { "label": "Blocs réussis", "valeur": "60", "note": "dont 15 cette semaine" },
+    { "label": "Circuit le plus dur", "circuit": "orange", "note": "Premier orange le 2 déc." },
+    { "label": "Série en cours", "valeur": "3 sem.", "note": "Au moins 2 séances par semaine" }
+  ],
+  "evolution": "+36 %",
+  "semaines": [
+    { "label": "S45", "blocs": 6 },
+    { "label": "S46", "blocs": 9 },
+    { "label": "S47", "blocs": 7 },
+    { "label": "S48", "blocs": 12 },
+    { "label": "S49", "blocs": 11 },
+    { "label": "S50", "blocs": 15 }
+  ],
+  "prochaines": [
+    { "id": 1, "jour": "jeu.", "num": "17", "titre": "Initiation bloc", "detail": "18h30 avec Nora", "niveau": "vert" },
+    { "id": 2, "jour": "sam.", "num": "19", "titre": "Grimpe libre", "detail": "10h00, 2 personnes", "niveau": null },
+    { "id": 3, "jour": "mar.", "num": "22", "titre": "Technique de pieds", "detail": "20h00 avec Hugo", "niveau": "orange" }
+  ],
+  "historique": [
+    { "date": "9 déc.", "seance": "Grimpe libre", "blocs": 9, "circuit": "orange", "type": "Libre" },
+    { "date": "7 déc.", "seance": "Préparation physique", "blocs": 4, "circuit": "vert", "type": "Cours" },
+    { "date": "4 déc.", "seance": "Grimpe libre", "blocs": 11, "circuit": "orange", "type": "Libre" },
+    { "date": "2 déc.", "seance": "Initiation bloc", "blocs": 7, "circuit": "orange", "type": "Cours" },
+    { "date": "28 nov.", "seance": "Grimpe libre", "blocs": 8, "circuit": "vert", "type": "Libre" }
+  ]
+}
