@@ -41,8 +41,10 @@
                 <div>
                   <p class="text-sm font-semibold text-muted" x-text="s.label"></p>
                   <p class="num mt-1 text-5xl" x-show="s.valeur" x-text="s.valeur"></p>
-                  <p class="mt-3" x-show="s.circuit">
-                    <span class="lvl" :class="'circuit-' + s.circuit" x-text="nomCircuit(s.circuit)"></span>
+                  <p class="mt-1" x-show="s.circuit">
+                    <span class="lvl" :class="'circuit-' + s.circuit">
+                        <span class="num text-5xl" x-text="nomCircuit(s.circuit)"></span>
+                    </span>
                   </p>
                   <p class="mt-1 text-sm text-muted" x-text="s.note"></p>
                 </div>
