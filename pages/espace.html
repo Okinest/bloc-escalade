@@ -7,10 +7,126 @@
   <body data-page="espace">
     <!-- include: header.html -->
     <main id="contenu">
-      <!-- PERSONNE 3 — Dashboard membre : sidebar, stats (num), graphique de progression, historique (table-bloc). -->
-      <section class="page-section" aria-labelledby="espace-t">
-        <h1 id="espace-t">Mon espace</h1>
-        <p class="lead">Tableau de bord du membre : séances, progression par circuit et historique.</p>
+      <section class="page-section" aria-labelledby="espace-t" x-data="espace">
+        <div class="grid items-start gap-8 lg:grid-cols-[16rem_1fr]">
+          <!-- Sidebar -->
+          <aside class="card flex flex-col gap-4 lg:sticky lg:top-24" aria-label="Profil">
+            <div class="flex items-center gap-3">
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accent font-bold text-ink" aria-hidden="true" x-text="membre.initiales"></span>
+              <div>
+                <p class="font-bold" x-text="membre.nom"></p>
+                <p class="note" x-text="membre.formule"></p>
+              </div>
+            </div>
+            <nav aria-label="Espace membre" class="flex flex-col gap-1 border-t border-line pt-3">
+              <a class="navl" href="#apercu" :aria-current="actif === 'apercu' ? 'page' : null" @click="actif = 'apercu'">Vue d'ensemble</a>
+              <a class="navl" href="#seances" :aria-current="actif === 'seances' ? 'page' : null" @click="actif = 'seances'">Mes séances</a>
+              <a class="navl" href="#progression" :aria-current="actif === 'progression' ? 'page' : null" @click="actif = 'progression'">Progression</a>
+              <a class="navl" href="#historique" :aria-current="actif === 'historique' ? 'page' : null" @click="actif = 'historique'">Historique</a>
+            </nav>
+          </aside>
+
+          <div class="flex min-w-0 flex-col gap-8" id="apercu">
+            <div class="section-head">
+              <div>
+                <h1 id="espace-t">Salut <span x-text="membre.prenom"></span></h1>
+                <p class="lead mt-2">Voici ta progression de décembre.</p>
+              </div>
+              <a class="btn btn-accent" href="/pages/reservation.html">Nouvelle séance</a>
+            </div>
+
+            <!-- Statistiques -->
+            <section class="card grid gap-6 sm:grid-cols-2 xl:grid-cols-4" aria-label="Statistiques du mois">
+              <template x-for="s in stats" :key="s.label">
+                <div>
+                  <p class="text-sm font-semibold text-muted" x-text="s.label"></p>
+                  <p class="num mt-1 text-5xl" x-show="s.valeur" x-text="s.valeur"></p>
+                  <p class="mt-1" x-show="s.circuit">
+                    <span class="lvl" :class="'circuit-' + s.circuit">
+                        <span class="num text-5xl" x-text="nomCircuit(s.circuit)"></span>
+                    </span>
+                  </p>
+                  <p class="mt-1 text-sm text-muted" x-text="s.note"></p>
+                </div>
+              </template>
+            </section>
+
+            <div class="grid gap-6 xl:grid-cols-[3fr_2fr]">
+              <!-- Graphique -->
+              <section class="card" id="progression" aria-labelledby="graph-t">
+                <div class="flex items-center justify-between gap-3">
+                  <h2 id="graph-t" class="text-3xl">Blocs réussis par semaine</h2>
+                  <span class="badge badge-accent" x-text="evolution"></span>
+                </div>
+                <ul class="mt-6 flex h-56 items-end gap-3" role="list">
+                  <template x-for="(s, i) in semaines" :key="s.label">
+                    <li class="flex h-full flex-1 flex-col items-center justify-end gap-2">
+                      <span class="text-xs font-bold" aria-hidden="true" x-text="s.blocs"></span>
+                      <span
+                        class="min-h-2 w-full rounded-t-xl border"
+                        :class="derniere(i) ? 'border-primary bg-primary' : 'border-line bg-surface-2'"
+                        :style="'height:' + hauteur(s.blocs)"
+                      ></span>
+                      <span class="note-xs" aria-hidden="true" x-text="s.label"></span>
+                      <span class="sr-only" x-text="'Semaine ' + s.label.slice(1) + ' : ' + s.blocs + ' blocs réussis'"></span>
+                    </li>
+                  </template>
+                </ul>
+              </section>
+
+              <!-- Prochaines séances -->
+              <section id="seances" aria-labelledby="next-t">
+                <h2 id="next-t" class="sub-title">Prochaines séances</h2>
+                <ul class="flex flex-col gap-3" role="list">
+                  <template x-for="p in prochaines" :key="p.id">
+                    <li class="card flex items-center gap-4 py-3">
+                      <span class="flex size-14 shrink-0 flex-col items-center justify-center rounded-2xl bg-surface-2" aria-hidden="true">
+                        <span class="note-xs" x-text="p.jour"></span>
+                        <span class="num text-xl" x-text="p.num"></span>
+                      </span>
+                      <div class="grow">
+                        <p class="font-bold" x-text="p.titre"></p>
+                        <p class="note" x-text="p.detail"></p>
+                      </div>
+                      <span class="lvl" x-show="p.niveau" :class="'circuit-' + p.niveau" x-text="nomNiveau(p.niveau)"></span>
+                      <span class="badge" x-show="!p.niveau">Libre</span>
+                    </li>
+                  </template>
+                </ul>
+              </section>
+            </div>
+
+            <!-- Historique -->
+            <section id="historique" aria-labelledby="histo-t">
+              <h2 id="histo-t" class="sub-title">Historique</h2>
+              <div class="overflow-x-auto">
+                <table class="table-bloc min-w-lg">
+                  <caption class="sr-only">Tes cinq dernières séances</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Date</th>
+                      <th scope="col">Séance</th>
+                      <th scope="col" class="text-right">Blocs</th>
+                      <th scope="col">Circuit le plus dur</th>
+                      <th scope="col">Type</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <template x-for="h in historique" :key="h.date + h.seance">
+                      <tr>
+                        <th scope="row" x-text="h.date"></th>
+                        <td class="font-bold" x-text="h.seance"></td>
+                        <td class="num text-right" x-text="h.blocs"></td>
+                        <td><span class="lvl" :class="'circuit-' + h.circuit" x-text="nomCircuit(h.circuit)"></span></td>
+                        <td><span class="badge" x-text="h.type"></span></td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
       </section>
     </main>
     <!-- include: footer.html -->

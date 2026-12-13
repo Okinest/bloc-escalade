@@ -7,10 +7,87 @@
   <body data-page="contact">
     <!-- include: header.html -->
     <main id="contenu">
-      <!-- PERSONNE 3 — FAQ en accordéon (x-data + x-show / <details>), formulaire de contact (field), infos pratiques. -->
-      <section class="page-section" aria-labelledby="contact-t">
+      <section class="page-section" aria-labelledby="contact-t" x-data="contact">
         <h1 id="contact-t">Contact et FAQ</h1>
-        <p class="lead">Une question ? La réponse est peut-être déjà ici, sinon écris-nous.</p>
+        <p class="lead mt-2 mb-8">Une question avant ta première séance ? Regarde d'abord les réponses ci-dessous, sinon écris-nous : on répond sous 24 h.</p>
+
+        <div class="grid items-start gap-8 lg:grid-cols-2">
+          <div class="flex flex-col gap-8">
+            <!-- FAQ en accordéon (<details> natif, accessible au clavier) -->
+            <section aria-labelledby="faq-t">
+              <h2 id="faq-t" class="sub-title">Questions fréquentes</h2>
+              <div class="stack">
+                <template x-for="(item, i) in faq" :key="i">
+                  <details class="card group" name="faq" :open="i === 0">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
+                      <span x-text="item.q"></span>
+                      <svg class="shrink-0 transition-transform group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                    </summary>
+                    <p class="text-after" x-text="item.r"></p>
+                  </details>
+                </template>
+              </div>
+            </section>
+
+            <!-- Infos pratiques -->
+            <section class="card" aria-labelledby="infos-t">
+              <h2 id="infos-t" class="sub-title">Infos pratiques</h2>
+              <address class="not-italic text-muted">12 rue des Prises, 69007 Lyon<br />Tram T2, arrêt Jet d'Eau</address>
+              <p class="text-after">Du lundi au vendredi, 10h–23h<br />Le week-end, 9h–20h</p>
+            </section>
+          </div>
+
+          <!-- Formulaire -->
+          <section aria-labelledby="form-t">
+            <div class="resa-done" role="status" x-show="envoye" x-cloak>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7 12.5l3 3 7-7"></path></svg>
+              <h2>Message envoyé</h2>
+              <p class="text-muted">Merci <strong class="text-ink" x-text="form.nom"></strong>, on te répond sous 24 h à <span x-text="form.email"></span>.</p>
+              <div class="actions">
+                <button type="button" class="btn btn-ghost" @click="recommencer()">Écrire un autre message</button>
+              </div>
+            </div>
+
+            <form class="card flex flex-col gap-5" novalidate x-show="!envoye" @submit.prevent="envoyer()">
+              <h2 id="form-t" class="text-3xl">Nous écrire</h2>
+
+              <div>
+                <label class="field-label" for="c-nom">Nom *</label>
+                <input class="field" id="c-nom" type="text" autocomplete="name" x-model="form.nom" :aria-invalid="erreurs.nom ? 'true' : null" aria-describedby="c-nom-err" />
+                <p class="field-error" id="c-nom-err" x-show="erreurs.nom" x-text="erreurs.nom"></p>
+              </div>
+
+              <div>
+                <label class="field-label" for="c-email">E-mail *</label>
+                <input class="field" id="c-email" type="email" autocomplete="email" x-model="form.email" :aria-invalid="erreurs.email ? 'true' : null" aria-describedby="c-email-err" />
+                <p class="field-error" id="c-email-err" x-show="erreurs.email" x-text="erreurs.email"></p>
+              </div>
+
+              <div>
+                <label class="field-label" for="c-sujet">Sujet *</label>
+                <select class="field" id="c-sujet" x-model="form.sujet" :aria-invalid="erreurs.sujet ? 'true' : null" aria-describedby="c-sujet-err">
+                  <option value="">Choisir un sujet</option>
+                  <option>Réservation</option>
+                  <option>Abonnement</option>
+                  <option>Cours et niveaux</option>
+                  <option>Autre</option>
+                </select>
+                <p class="field-error" id="c-sujet-err" x-show="erreurs.sujet" x-text="erreurs.sujet"></p>
+              </div>
+
+              <div>
+                <label class="field-label" for="c-message">Message *</label>
+                <textarea class="field" id="c-message" rows="5" x-model="form.message" :aria-invalid="erreurs.message ? 'true' : null" aria-describedby="c-message-aide c-message-err"></textarea>
+                <p class="mt-1 text-xs text-muted" id="c-message-aide"><span x-text="form.message.trim().length"></span> / <span x-text="min"></span> caractères minimum</p>
+                <p class="field-error" id="c-message-err" x-show="erreurs.message" x-text="erreurs.message"></p>
+              </div>
+
+              <div class="actions">
+                <button type="submit" class="btn btn-primary">Envoyer le message</button>
+              </div>
+            </form>
+          </section>
+        </div>
       </section>
     </main>
     <!-- include: footer.html -->

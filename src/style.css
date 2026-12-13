@@ -445,3 +445,9 @@
   & dt { color: var(--color-muted); }
   & dd { font-weight: 600; text-align: right; }
 }
+
+@utility sub-title { @apply mb-3 text-3xl; }
+@utility stack { @apply flex flex-col gap-2.5; }
+@utility text-after { @apply mt-3 text-muted; }
+@utility note { @apply text-sm text-muted; }
+@utility note-xs { @apply text-xs text-muted; }
