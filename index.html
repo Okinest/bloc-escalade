@@ -7,13 +7,112 @@
   <body data-page="accueil">
     <!-- include: header.html -->
     <main id="contenu">
-      <!-- PERSONNE 1 — Accueil : hero, 6 circuits, tarifs (table-bloc), avis, bandeau CTA. Voir l artboard « Accueil » de la maquette. -->
+      <!-- Hero -->
       <section class="page-section flex flex-col gap-7" aria-labelledby="hero-t">
-        <h1 id="hero-t">Grimpe plus haut, ensemble.</h1>
+        <h1 id="hero-t">Grimpons plus haut. Ensemble.</h1>
         <p class="lead">Bloc est une salle d'escalade de bloc ouverte à tous : des cours pour débuter, des circuits renouvelés chaque semaine et un espace membre pour suivre ta progression.</p>
         <div class="actions">
           <a class="btn btn-accent" href="/pages/reservation.html">Réserver une séance</a>
           <a class="btn btn-ghost" href="/pages/planning.html">Voir le planning</a>
+        </div>
+      </section>
+
+      <!-- Les 6 circuits -->
+      <section class="page-section" aria-labelledby="circuits-t">
+        <div class="section-head">
+          <h2 id="circuits-t">6 circuits, un pour chaque niveau</h2>
+          <p class="lead">Les circuits sont renouvelés chaque semaine. La couleur d'un bloc indique sa difficulté : commence là où tu te sens à l'aise.</p>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <li class="card">
+            <h3 class="lvl circuit-jaune">Jaune</h3>
+            <span class="num circuit-grade">Découverte</span>
+            <p class="text-after">Les tous premiers blocs, pour apprendre à lire une voie et tomber en sécurité.</p>
+          </li>
+          <li class="card">
+            <h3 class="lvl circuit-vert">Vert</h3>
+            <span class="num circuit-grade">3a – 4b</span>
+            <p class="text-after">Débutant : placements de pieds, prises larges et premiers enchaînements.</p>
+          </li>
+          <li class="card">
+            <h3 class="lvl circuit-bleu">Bleu</h3>
+            <span class="num circuit-grade">4c – 5b</span>
+            <p class="text-after">On consolide les bases avec des mouvements plus longs et des prises plus petites.</p>
+          </li>
+          <li class="card">
+            <h3 class="lvl circuit-orange">Orange</h3>
+            <span class="num circuit-grade">5c – 6b</span>
+            <p class="text-after">Intermédiaire : dévers, talons, crochetages et premiers mouvements dynamiques.</p>
+          </li>
+          <li class="card">
+            <h3 class="lvl circuit-rouge">Rouge</h3>
+            <span class="num circuit-grade">6c – 7a</span>
+            <p class="text-after">Des blocs engagés qui demandent force, lecture fine et gestion de l'effort.</p>
+          </li>
+          <li class="card">
+            <h3 class="lvl circuit-noir">Noir</h3>
+            <span class="num circuit-grade">7a et +</span>
+            <p class="text-after">Confirmé : les blocs les plus exigeants de la salle, ouverts par nos routeurs.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Tarifs -->
+      <section class="page-section" aria-labelledby="tarifs-t">
+        <div class="section-head">
+          <h2 id="tarifs-t">Tarifs</h2>
+          <p class="lead">Location de chaussons incluse dans toutes les formules. Tarif réduit sur présentation d'un justificatif.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="table-bloc min-w-lg">
+            <caption class="sr-only">Tarifs des entrées et abonnements</caption>
+            <thead>
+              <tr><th scope="col">Formule</th><th scope="col">Plein tarif</th><th scope="col">Moins de 26 ans</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Entrée unique</th><td class="num">14 €</td><td class="num">11 €</td></tr>
+              <tr><th scope="row">Carnet 10 entrées</th><td class="num">120 €</td><td class="num">95 €</td></tr>
+              <tr><th scope="row">Abonnement mensuel <span class="badge badge-accent">Le plus choisi</span></th><td class="num">49 €</td><td class="num">39 €</td></tr>
+              <tr><th scope="row">Abonnement annuel</th><td class="num">490 €</td><td class="num">390 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note mt-3">Cours encadrés inclus dans les abonnements, 5 € en supplément avec une entrée.</p>
+      </section>
+
+      <!-- Avis -->
+      <section class="page-section" aria-labelledby="avis-t">
+        <div class="section-head">
+          <h2 id="avis-t">Ils grimpent chez Bloc</h2>
+          <p class="lead">Des grimpeuses et grimpeurs de tous niveaux, débutants comme confirmés.</p>
+        </div>
+        <ul class="grid gap-4 md:grid-cols-3" role="list">
+          <li class="card">
+            <blockquote>« J'ai fait mon premier bloc jaune dès la deuxième séance. L'équipe prend vraiment le temps d'expliquer. »</blockquote>
+            <p class="avis-meta">Camille <span class="lvl circuit-vert">Débutante</span></p>
+          </li>
+          <li class="card">
+            <blockquote>« Les circuits changent toutes les semaines, impossible de s'ennuyer. L'ambiance du soir est top. »</blockquote>
+            <p class="avis-meta">Rayan <span class="lvl circuit-orange">Intermédiaire</span></p>
+          </li>
+          <li class="card">
+            <blockquote>« Enfin une salle avec de vrais noirs qui se travaillent. Le suivi dans l'espace membre motive à progresser. »</blockquote>
+            <p class="avis-meta">Louise <span class="lvl circuit-noir">Confirmée</span></p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Bandeau CTA -->
+      <section class="cta-band" aria-labelledby="cta-t">
+        <div class="page-section flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <h2 id="cta-t">Ta première séance t'attend.</h2>
+            <p class="lead mt-2">Chaussons offerts pour l'essai, sans réservation pour l'escalade libre.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="/pages/reservation.html">Réserver une séance</a>
+            <a class="btn btn-ghost" href="/pages/contact.html">Nous contacter</a>
+          </div>
         </div>
       </section>
     </main>

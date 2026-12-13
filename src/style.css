@@ -446,6 +446,34 @@
   & dd { font-weight: 600; text-align: right; }
 }
 
+/* Accueil — grille des 6 circuits : nom du circuit + fourchette de cotations */
+@utility circuit-grade { /* fourchette de cotations sous le nom du circuit */
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.75rem;
+}
+
+/* Avis : ligne « auteur + niveau » en bas de la citation */
+@utility avis-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 1.25rem;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+/* Bandeau d'appel à l'action pleine largeur (fond accent) */
+@utility cta-band {
+  background: var(--color-accent);
+  color: var(--color-circuit-noir);
+  & h2 { color: inherit; }
+  & p { color: inherit; }
+  & .btn-ghost { color: var(--color-circuit-noir); border-color: var(--color-circuit-noir); }
+  & .btn-ghost:hover { background: var(--color-circuit-noir); color: #fff; }
+}
+
 @utility sub-title { @apply mb-3 text-3xl; }
 @utility stack { @apply flex flex-col gap-2.5; }
 @utility text-after { @apply mt-3 text-muted; }
